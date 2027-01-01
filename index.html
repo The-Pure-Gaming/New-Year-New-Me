@@ -1,0 +1,161 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0066d6">
+<title>New Year New Me</title>
+<meta name="claude:search" content="A yearly diary app. Record a one-second video each day, rate the day, tick daily habits for points, track resolutions and trips, and grow a pet. Bright, phone-friendly video diary and habit tracker.">
+<style>
+:root{--bg:#eef0ff;--card:#fff;--ink:#1d1a44;--mute:#625f85;--a:#5b3df5;--sun:#ffd23f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15132e;--card:#231f4a;--ink:#f1efff;--mute:#b3afd8;--a:#8e78ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15132e;--card:#231f4a;--ink:#f1efff;--mute:#b3afd8;--a:#8e78ff;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 90px}
+h1{font-size:2rem;margin:4px 0;letter-spacing:-.03em}h2{font-size:1.15rem;margin:0 0 8px}
+section{background:var(--card);border-radius:18px;padding:14px;margin:12px 0}
+button,.btn{font:inherit;font-weight:700;background:var(--a);color:#fff;border:0;border-radius:12px;padding:10px 14px;display:inline-block;margin:4px 4px 0 0}
+button.s{background:var(--bg);color:var(--ink)}
+input,textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:2px solid var(--bg);background:var(--card);color:var(--ink);margin:4px 0}
+input[type=checkbox]{width:24px;height:24px}
+.row{display:flex;gap:8px;align-items:center}.row span{flex:1}
+p,small{color:var(--mute)}video,canvas{width:100%;max-height:340px;border-radius:12px;background:#000}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:4px 2px env(safe-area-inset-bottom,0px)}
+nav button{flex:1;margin:0;background:none;color:var(--mute);padding:6px 0;font-size:.75rem}nav button.on{color:var(--a)}
+#pet{font-size:5rem;text-align:center}progress{width:100%;accent-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}.grid i{aspect-ratio:1;border-radius:4px;background:var(--bg)}
+
+:root{--bg:#f2f2f7;--card:#fff;--ink:#000;--mute:#6c6c70;--a:#0066d6;--fill:#e9e9ee;--line:#d6d6da}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#fff;--mute:#98989f;--a:#0a84ff;--fill:#2c2c2e;--line:#38383a}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#fff;--mute:#98989f;--a:#0a84ff;--fill:#2c2c2e;--line:#38383a}
+body{font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:18px 0 4px}h2{font-size:20px;letter-spacing:-.01em}
+p,small{font-size:15px}section{border-radius:14px;padding:16px;margin:16px 0}
+button,.btn{font-size:17px;font-weight:600;border-radius:12px;padding:11px 18px;margin:8px 8px 0 0;cursor:pointer}
+button:active,.btn:active{opacity:.6}button.s{background:var(--fill);color:var(--a)}
+:focus-visible,.btn:focus-within{outline:3px solid var(--a);outline-offset:2px}
+input,textarea{border:0;background:var(--fill);border-radius:10px;padding:12px}
+label.row{min-height:52px;border-bottom:.5px solid var(--line)}label.row button{margin:0;padding:6px 10px;background:none;color:var(--mute)}
+input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;border-radius:50%;padding:0;margin:0;background:none;border:2px solid var(--line)}
+input[type=checkbox]:checked{background:var(--a);border-color:var(--a);box-shadow:inset 0 0 0 4px var(--card)}
+.rate{display:flex;gap:6px}.rate button{flex:1;margin:0;padding:10px 0}
+nav{background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--line)}
+nav button{font-size:11px;font-weight:500;margin:0;padding:8px 0 4px;background:none}nav svg{width:25px;height:25px;display:block;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pet svg{width:150px;display:block;margin:auto}progress{appearance:none;height:6px;border:0;border-radius:3px;overflow:hidden;background:var(--fill)}
+progress::-webkit-progress-bar{background:var(--fill)}progress::-webkit-progress-value{background:var(--a)}progress::-moz-progress-bar{background:var(--a)}
+</style>
+<style>#splash{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;animation:bye .5s 1.8s forwards}#splash svg{width:96px;margin:auto;fill:none;stroke:var(--a);stroke-width:5;stroke-linecap:round}#splash circle{stroke-dasharray:264;animation:ring 1.4s ease-out both}@keyframes ring{from{stroke-dashoffset:264}}@keyframes bye{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){#splash circle{animation:none}}</style>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg><h1>New Year New Me</h1><p>One second at a time</p></div>
+<main id="m"></main><nav id="n"></nav>
+<script>
+const KEY='nynm',$=q=>document.querySelector(q);
+const iso=(d=new Date)=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let S={days:{},habits:[{id:1,n:'Do 5 pushups',p:5},{id:2,n:'Drink water',p:2}],done:{},res:[],trips:[],pet:'Pip',letter:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alertBox('Couldn’t save. Storage may be full or blocked.')}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let dbp;const db=()=>dbp||=new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('c',mode),r=fn(t.objectStore('c'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})};
+const keys=async p=>(await idb('readonly',s=>s.getAllKeys())).filter(k=>k.startsWith(p)).sort();
+const get=k=>idb('readonly',s=>s.get(k));
+function alertBox(t){const a=$('#msg');if(a)a.textContent=t}
+const points=()=>Object.values(S.done).reduce((a,d)=>a+Object.values(d).reduce((x,y)=>x+y,0),0);
+function streak(){let d=new Date,n=0;if(!S.days[iso(d)]?.clip)d.setDate(d.getDate()-1);while(S.days[iso(d)]?.clip){n++;d.setDate(d.getDate()-1)}return n}
+const STAGES=[[0],[20],[100],[300],[700],[1500]];
+let tab='Today',trip=null,out=null;
+const TABS={Today:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',Journal:'<path d="M6 3h12v18H6zM9 8h6M9 12h6"/>',Goals:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',Trips:'<path d="M4 8h16v12H4zM9 8V4h6v4"/>',Year:'<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>'};
+function petSVG(i){if(!i)return '<svg viewBox="0 0 100 100" role="img" aria-label="Egg"><ellipse cx="50" cy="56" rx="27" ry="34" fill="#f3e3c3"/><circle cx="41" cy="46" r="5" fill="#dfc594"/><circle cx="60" cy="68" r="7" fill="#dfc594"/></svg>';
+const k=18+i*4;return `<svg viewBox="0 0 100 100" role="img" aria-label="Your pet">${i>2?`<path d="M32 ${80-k*1.6}l5-18 12 16zM68 ${80-k*1.6}l-5-18-12 16z" fill="#e8893a"/>`:''}${i>3?'<path d="M30 60L3 40l5 35zM70 60l27-20-5 35z" fill="#f5b971"/>':''}<ellipse cx="50" cy="${90-k}" rx="${k}" ry="${k}" fill="#f4a24c"/><ellipse cx="50" cy="${90-k*.6}" rx="${k*.6}" ry="${k*.55}" fill="#fce3c2"/><circle cx="${50-k*.35}" cy="${90-k*1.3}" r="3.5" fill="#222"/><circle cx="${50+k*.35}" cy="${90-k*1.3}" r="3.5" fill="#222"/><path d="M45 ${90-k}q5 5 10 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>${i>4?`<path d="M38 ${90-k*2}l-2-12 8 6 6-10 6 10 8-6-2 12z" fill="#ffcc00"/>`:''}</svg>`}
+function render(){
+const t=iso(),d=S.days[t]||{},pts=points(),done=S.done[t]||{};let h=`<p id="msg" role="status"></p>`;
+if(tab=='Today'){
+ const i=STAGES.filter(s=>pts>=s[0]).length-1,next=STAGES[i+1];
+ h+=`<h1>New Year New Me</h1><p>${new Date().toDateString()}, ${streak()}-day streak</p>
+ <section><div id="pet">${petSVG(i)}</div><h2>${esc(S.pet)}, ${pts} points</h2><progress max="${next?next[0]:pts}" value="${pts}"></progress>
+ <small>${next?next[0]-pts+' points until your pet grows':'Fully grown!'} ${done&&Object.keys(done).length?'Happy today.':'Ready for a habit.'}</small><br><button class="s" id="rename">Rename pet</button><div id="rn"></div></section>
+ <section><h2>Today’s second ${d.clip?'<small>Saved</small>':''}</h2>${picker('day','Record today')}<div id="prev"></div></section>`}
+if(tab=='Journal'){
+ h+=`<h1>Journal</h1><section><h2>How was today?</h2><div class="rate">${[1,2,3,4,5].map(n=>`<button class="${d.r==n?'':'s'}" data-r="${n}" aria-label="${n} out of 5">${n}</button>`).join('')}</div><small>1 is rough, 5 is great</small>
+ <textarea id="note" maxlength="200" placeholder="A few words about today">${esc(d.w)}</textarea></section>`+Object.keys(S.days).sort().reverse().filter(k=>S.days[k].r||S.days[k].w).map(k=>`<section><b>${k}</b> ${S.days[k].r?'<small>'+S.days[k].r+' out of 5</small>':''}<p>${esc(S.days[k].w)}</p></section>`).join('')}
+if(tab=='Goals'){
+ h+=`<h1>Goals</h1><section><h2>Daily habits (reset at midnight)</h2>${S.habits.map(x=>`<label class="row"><input type="checkbox" data-h="${x.id}" ${x.id in done?'checked':''}><span>${esc(x.n)} <small>+${x.p}</small></span><button class="s" data-del="${x.id}" aria-label="Remove habit">✕</button></label>`).join('')}
+ <input id="hn" placeholder="New habit"><input id="hp" type="number" min="1" max="100" value="5" aria-label="Points"><button id="addh">Add habit</button></section>
+ <section><h2>New Year’s resolutions</h2>${S.res.map((x,i)=>`<label class="row"><input type="checkbox" data-res="${i}" ${x.ok?'checked':''}><span>${esc(x.n)}</span></label>`).join('')}<input id="rs" placeholder="This year I will…"><button id="addr">Add resolution</button></section>`}
+if(tab=='Trips'){
+ h+=`<h1>Trips</h1><section><input id="tn" placeholder="Where to?"><button id="addt">Add trip</button><br>${S.trips.map((x,i)=>`<button class="${trip==i?'':'s'}" data-t="${i}">${esc(x.n)}</button>`).join('')}</section>`;
+ if(S.trips[trip])h+=`<section><h2>${esc(S.trips[trip].n)} vlog</h2><textarea id="tw" placeholder="Trip notes">${esc(S.trips[trip].w)}</textarea>${picker('trip','Add a vlog clip')}<button data-make="trip:${trip}:">Make trip video</button></section>`}
+if(tab=='Year'){
+ const y=t.slice(0,4),c=['','#e5484d','#f5873d','#ffd23f','#8bcf5a','#2fb67c'];let g='';
+ for(let x=new Date(+y,0,1);x.getFullYear()==y;x.setDate(x.getDate()+1)){const v=S.days[iso(x)];g+=`<i title="${iso(x)}" style="${v?.r?'background:'+c[v.r]:v?.clip?'background:var(--a)':''}"></i>`}
+ h+=`<h1>My ${y}</h1><section><div class="grid">${g}</div><small>Colours show your day ratings.</small></section>
+ <section><h2>Year video</h2><p>${Object.keys(S.days).filter(k=>k.startsWith(y)&&S.days[k].clip).length} seconds collected</p><button data-make="day:${y}">Make my video</button></section>
+ <section><h2>Letter to future me</h2>${S.letter?(t>=S.until?`<p>${esc(S.letter)}</p>`:`<p>Sealed until ${S.until}</p>`):`<textarea id="lt" placeholder="Dear end-of-year me…"></textarea><button id="seal">Seal until 31 December</button>`}</section>`}
+if(tab=='Year')h+=`<section><h2>Daily reminder</h2><p>Adds a repeating alert to your phone’s calendar.</p><input type="time" id="rt" value="20:00" aria-label="Reminder time"><button id="rem">Add reminder</button></section>`;
+if(tab=='Year'||tab=='Trips')h+=`<canvas id="cv" width="720" height="1280" hidden></canvas><div id="res"></div>`;
+$('#m').innerHTML=h;
+$('#n').innerHTML=Object.keys(TABS).map(k=>`<button class="${k==tab?'on':''}" data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${TABS[k]}</svg>${k}</button>`).join('');
+if(tab=='Today'&&d.clip)get('day:'+t).then(b=>{if(b)show($('#prev'),b.blob,b.start)}).catch(()=>{})}
+const picker=(kind,label)=>`<label class="btn">${label}<input type="file" accept="video/*" capture="environment" data-file="${kind}" hidden></label>`;
+function show(el,blob,start=0){el.innerHTML='<video controls playsinline></video>';el.firstChild.src=URL.createObjectURL(blob)+'#t='+start}
+let busy=false;
+async function make(prefix){
+ if(busy)return;busy=true;
+ const v=document.createElement('video');v.playsInline=true;let ac;
+ try{
+  ac=new AudioContext();ac.resume();const dest=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(dest);
+  v.play().catch(()=>{});
+  const list=await keys(prefix);if(!list.length){alertBox('Record a clip first.');return}
+  const cv=$('#cv'),g=cv.getContext('2d');cv.hidden=false;
+  const st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(a=>st.addTrack(a));
+  const type=['video/mp4','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+  const rec=new MediaRecorder(st,type?{mimeType:type}:{}),parts=[];rec.ondataavailable=e=>parts.push(e.data);
+  rec.start();rec.pause();let skipped=0;
+  for(let i=0;i<list.length;i++){
+   alertBox(`Making video: ${i+1} of ${list.length}. Keep this screen open.`);
+   const c=await get(list[i]),url=URL.createObjectURL(c.blob);
+   try{
+    await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;v.src=url;v.load();setTimeout(no,8000)});
+    if(c.start){await new Promise(ok=>{v.onseeked=ok;v.currentTime=c.start;setTimeout(ok,3000)})}
+    await v.play().catch(()=>{v.muted=true;return v.play()});
+    rec.resume();const end=performance.now()+c.len*1000;
+    await new Promise(ok=>{const draw=()=>{const s=Math.min(720/v.videoWidth,1280/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;g.fillStyle='#000';g.fillRect(0,0,720,1280);g.drawImage(v,(720-w)/2,(1280-h)/2,w,h);g.fillStyle='#fff';g.font='32px system-ui';g.fillText(c.date,30,1240);performance.now()<end?requestAnimationFrame(draw):ok()};draw()});
+   }catch(e){skipped++}
+   rec.pause();v.pause();URL.revokeObjectURL(url)}
+  await new Promise(ok=>{rec.onstop=ok;rec.stop()});
+  out=new Blob(parts,{type:rec.mimeType});show($('#res'),out);
+  $('#res').insertAdjacentHTML('beforeend','<button id="dl">Save video</button>');
+  alertBox('Video ready below.'+(skipped?` ${skipped} clip(s) couldn’t be read.`:''));
+ }catch(e){alertBox('This browser couldn’t make the video. Try Chrome or Safari, up to date.')}
+ finally{busy=false;ac?.close()}}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const q=b.dataset,t=iso();
+ if(busy){alertBox('Wait for the video to finish.');return}
+ if(q.tab){tab=q.tab}
+ else if(q.make){make(q.make.replace(/^day:/,'day:'));return}
+ else if(b.id=='dl'){try{saveFile('new-year-new-me.'+(out.type.includes('mp4')?'mp4':'webm'),out)}catch(x){alertBox('Video wasn’t saved.')}return}
+ else if(b.id=='rem'){const at=t.replace(/-/g,'')+'T'+($('#rt').value||'20:00').replace(':','')+'00';saveFile('reminder.ics',new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//nynm//EN','BEGIN:VEVENT','UID:nynm-daily','DTSTAMP:'+at+'Z','DTSTART:'+at,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Record your second and tick your habits','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:New Year New Me','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));return}
+ else if(b.id=='rename'){$('#rn').innerHTML=`<input id="pn" value="${esc(S.pet)}"><button id="pok">Save name</button>`;return}
+ else if(b.id=='pok')S.pet=$('#pn').value.trim()||S.pet;
+ else if(q.r)(S.days[t]||={}).r=+q.r;
+ else if(q.del)S.habits=S.habits.filter(x=>x.id!=q.del);
+ else if(b.id=='addh'){const n=$('#hn').value.trim();if(!n)return;S.habits.push({id:Date.now(),n,p:Math.min(100,Math.max(1,+$('#hp').value||1))})}
+ else if(b.id=='addr'){const n=$('#rs').value.trim();if(!n)return;S.res.push({n})}
+ else if(b.id=='addt'){const n=$('#tn').value.trim();if(!n)return;trip=S.trips.push({n,w:''})-1}
+ else if(q.t)trip=+q.t;
+ else if(b.id=='seal'){const v=$('#lt').value.trim();if(!v)return;S.letter=v;S.until=t.slice(0,4)+'-12-31'}
+ save();render()});
+document.addEventListener('input',e=>{const x=e.target;if(x.id=='note'){(S.days[iso()]||={}).w=x.value;save()}if(x.id=='tw'){S.trips[trip].w=x.value;save()}});
+document.addEventListener('change',async e=>{
+ const x=e.target,q=x.dataset,t=iso();
+ if(q.h){const h=S.habits.find(y=>y.id==q.h),d=S.done[t]||={};x.checked?d[h.id]=h.p:delete d[h.id];save();render()}
+ else if(q.res){S.res[q.res].ok=x.checked;save()}
+ else if(q.file&&x.files[0]){
+  const f=x.files[0],day=q.file=='day',key=day?'day:'+t:`trip:${trip}:${Date.now()}`;
+  try{await idb('readwrite',s=>s.put({blob:f,start:0,len:day?1:4,date:t},key));navigator.storage?.persist?.();
+   if(day){(S.days[t]||={}).clip=1;save()}render();
+   if(day){$('#prev').insertAdjacentHTML('afterend','<label>Which second? Slide to choose<input type="range" id="st" min="0" max="0" step="0.1" value="0"></label>');
+    const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{const s=$('#st');if(s&&isFinite(v.duration))s.max=Math.max(0,v.duration-1);if(s)s.onchange=async()=>{await idb('readwrite',o=>o.put({blob:f,start:+s.value,len:1,date:t},key));const p=$('#prev video');if(p)p.currentTime=+s.value}};v.src=URL.createObjectURL(f)}
+   else alertBox('Clip added to your trip.')
+  }catch(err){alertBox('Couldn’t save that clip. Your phone may be low on space.')}}});
+function saveFile(n,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove()}
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
